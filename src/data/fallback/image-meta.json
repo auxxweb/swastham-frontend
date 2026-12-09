@@ -1,0 +1,72 @@
+{
+  "project-01": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(152,136,136)"
+  },
+  "project-03": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(168,152,136)"
+  },
+  "project-04": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(184,152,120)"
+  },
+  "project-05": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(216,200,200)"
+  },
+  "project-06": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(184,168,152)"
+  },
+  "project-07": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(200,184,168)"
+  },
+  "project-08": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(184,152,136)"
+  },
+  "project-09": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(200,168,136)"
+  },
+  "project-10": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(200,184,152)"
+  },
+  "project-11": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(136,120,120)"
+  },
+  "project-12": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(184,168,168)"
+  },
+  "project-13": {
+    "width": 1024,
+    "height": 768,
+    "color": "rgb(168,168,168)"
+  },
+  "project-14": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(200,184,184)"
+  },
+  "project-15": {
+    "width": 1024,
+    "height": 761,
+    "color": "rgb(168,152,152)"
+  }
+}

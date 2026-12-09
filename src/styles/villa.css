@@ -1,0 +1,427 @@
+/* ── Villa journey ─────────────────────────────────────────────────────── */
+.villa {
+  position: relative;
+  background: #1f1c19;
+  color: var(--ivory);
+}
+
+.js .villa {
+  height: calc(var(--len-d) * 100svh);
+}
+
+@media (max-width: 767px) {
+  .js .villa {
+    height: calc(var(--len-m) * 100svh);
+  }
+}
+
+.villa__sticky {
+  display: none;
+}
+
+.js .villa__sticky {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.villa__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.villa__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(18, 16, 14, 0.62) 0%, rgba(18, 16, 14, 0.18) 42%, rgba(18, 16, 14, 0) 60%),
+    linear-gradient(0deg, rgba(18, 16, 14, 0.45) 0%, rgba(18, 16, 14, 0) 30%);
+}
+
+@media (max-width: 767px) {
+  .villa__shade {
+    background: linear-gradient(0deg, rgba(18, 16, 14, 0.78) 0%, rgba(18, 16, 14, 0.35) 38%, rgba(18, 16, 14, 0) 60%);
+  }
+}
+
+/* Final reveal: centred caption sits over the lit facade, so deepen the
+   centre of the frame while it is active. */
+.villa__shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(18, 16, 14, 0.62) 0%, rgba(18, 16, 14, 0.38) 55%, rgba(18, 16, 14, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out, ease);
+}
+
+.villa__shade.is-final::after {
+  opacity: 1;
+}
+
+.villa__caption--final .villa__title,
+.villa__caption--final .villa__text {
+  text-shadow: 0 2px 24px rgba(18, 16, 14, 0.45);
+}
+
+.villa__captions {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.villa__caption {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(5rem, 14vh, 9rem);
+  max-width: min(36rem, 80vw);
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition: opacity 0.6s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.villa__caption.is-active {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+.villa__kicker {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.villa__kicker::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.villa__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+}
+
+.villa__text {
+  margin-top: 1rem;
+  font-size: var(--fs-lead);
+  color: rgba(245, 241, 234, 0.86);
+  max-width: 30rem;
+}
+
+.villa__parts {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.villa__parts li::before {
+  content: "+";
+  margin-right: 0.4rem;
+  opacity: 0.7;
+}
+
+.villa__caption--final {
+  left: 50%;
+  bottom: auto;
+  top: 50%;
+  transform: translate3d(-50%, calc(-50% + 1.5rem), 0);
+  text-align: center;
+  max-width: min(52rem, 90vw);
+  width: max-content;
+}
+
+.villa__caption--final.is-active {
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: auto;
+}
+
+.villa__brand {
+  font-size: clamp(0.72rem, 0.6rem + 0.4vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.villa__title--final {
+  font-size: clamp(2.6rem, 1.4rem + 5.4vw, 7rem);
+  margin-top: 1.25rem;
+}
+
+.villa__caption--final .villa__text {
+  margin-inline: auto;
+  max-width: 34rem;
+}
+
+.villa__ctas {
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.villa__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 234, 0.8);
+}
+
+.villa__hint-line {
+  width: 1px;
+  height: 2.75rem;
+  background: linear-gradient(180deg, transparent, var(--ivory));
+  animation: hint 2.2s var(--ease-in-out) infinite;
+  transform-origin: top;
+}
+
+@keyframes hint {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Chapter rail */
+.villa__rail {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 1rem;
+}
+
+.villa__rail-track {
+  position: relative;
+  width: 1px;
+  background: rgba(245, 241, 234, 0.22);
+}
+
+.villa__rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--champagne);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.villa__rail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.villa__rail button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  border: 0;
+  background: none;
+  color: rgba(245, 241, 234, 0.55);
+  padding: 0.3rem 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  transition: color var(--dur-2);
+}
+
+.villa__rail button:hover,
+.villa__rail button.is-done {
+  color: rgba(245, 241, 234, 0.8);
+}
+
+.villa__rail button.is-active {
+  color: var(--ivory);
+}
+
+.villa__rail-n {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: var(--champagne);
+  min-width: 1.4rem;
+}
+
+.villa__rail-label {
+  opacity: 0;
+  transform: translateX(-0.4rem);
+  transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-out);
+}
+
+.villa__rail:hover .villa__rail-label,
+.villa__rail:focus-within .villa__rail-label,
+.villa__rail button.is-active .villa__rail-label {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 767px) {
+  .villa__rail {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .villa__rail-track {
+    width: 100%;
+    height: 2px;
+  }
+
+  .villa__rail-fill {
+    transform-origin: left;
+  }
+
+  .villa__rail ol {
+    display: none;
+  }
+
+  .villa__caption {
+    bottom: 5.5rem;
+    max-width: calc(100vw - var(--gutter) * 2);
+  }
+
+  .villa__caption--final {
+    bottom: auto;
+  }
+}
+
+.villa__meta {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: calc(var(--header-h) + 0.5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 234, 0.72);
+  pointer-events: none;
+}
+
+.villa__note {
+  margin-right: auto;
+}
+
+.villa__skip {
+  pointer-events: auto;
+  border: 1px solid rgba(245, 241, 234, 0.35);
+  background: rgba(20, 18, 16, 0.25);
+  color: var(--ivory);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-1), border-color var(--dur-1);
+}
+
+.villa__skip:hover {
+  background: rgba(20, 18, 16, 0.55);
+  border-color: var(--ivory);
+}
+
+.villa__loading {
+  margin-right: auto;
+}
+
+/* Text fallback for no-JS — hidden visually when the canvas journey runs */
+.villa__chapters {
+  list-style: none;
+  margin: 0;
+  padding: var(--section-sm) var(--gutter);
+  display: grid;
+  gap: 1rem;
+  max-width: 60rem;
+  color: var(--text-invert-muted);
+}
+
+.js .villa__chapters {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .villa {
+    height: auto;
+  }
+}
+
+/* Lite (reduced motion / low power) */
+.villa-lite__grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 3rem;
+}
+
+@media (max-width: 767px) {
+  .villa-lite__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.villa-lite__grid canvas {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #2a2622;
+}
+
+.villa-lite__grid figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--fs-sm);
+  color: var(--text-invert-muted);
+}

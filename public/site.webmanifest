@@ -1,0 +1,12 @@
+{
+  "name": "Swastam Interiors",
+  "short_name": "Swastam",
+  "icons": [
+    { "src": "images/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#F5F1EA",
+  "background_color": "#F5F1EA",
+  "display": "standalone",
+  "start_url": "./"
+}

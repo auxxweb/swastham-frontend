@@ -1,0 +1,9 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" style="width:100vw;height:100vh;display:block"></canvas>
+<script type="module">
+import { createJourneyRenderer } from "/src/animation/villa/renderer.js";
+const r = createJourneyRenderer(document.getElementById("c"));
+r.resize();
+window.__render = (p) => r.render(p);
+window.__ready = true;
+</script></body></html>

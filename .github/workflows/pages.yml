@@ -1,0 +1,61 @@
+name: Publish website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Sent by the Swastam API after content is published (optional DEPLOY_HOOK_URL),
+  # so the pre-rendered pages include the latest published content.
+  repository_dispatch:
+    types: [cms-publish]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - run: npm test
+      - run: npm run build
+        env:
+          # Repository variables (Settings → Secrets and variables → Actions → Variables). All optional.
+          # BASE_PATH: "swastham-frontend" for https://<owner>.github.io/swastham-frontend/ (default here);
+          #            set it to "/" once the site is served from its own domain.
+          BASE_PATH: ${{ vars.BASE_PATH || 'swastham-frontend' }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://swastaminteriors.com' }}
+          # Without VITE_API_URL the site runs entirely on its built-in content.
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_ADMIN_URL: ${{ vars.VITE_ADMIN_URL || 'https://auxxweb.github.io' }}
+          VITE_GOOGLE_SCRIPT_URL: ${{ vars.VITE_GOOGLE_SCRIPT_URL }}
+      # The custom domain is chosen in Settings → Pages, never by a file in the build,
+      # so publishing here can't take over swastaminteriors.com by accident.
+      - run: rm -f dist/CNAME
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
